@@ -1,0 +1,23 @@
+.toast {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 56px;
+  padding: 14px 18px;
+  color: var(--color-on-board);
+  font-family: var(--font-text);
+  font-size: var(--text-md);
+  font-weight: 600;
+  line-height: 1.35;
+  background: var(--color-board);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-pop);
+}
+
+.success {
+  border-left: 8px solid var(--color-active-on-board);
+}
+
+.error {
+  border-left: 8px solid var(--color-danger-on-board);
+}
