@@ -1,0 +1,49 @@
+.row {
+  display: inline-flex;
+  gap: 0.08em;
+  color: var(--color-on-board);
+  font-family: var(--font-sign);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.md {
+  font-size: 1.5rem;
+}
+
+.lg {
+  font-size: clamp(2.25rem, 1.25rem + 5vw, 5rem);
+}
+
+.flap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 0.78em;
+  height: 1.3em;
+  overflow: hidden;
+  background: var(--color-flap);
+  border-radius: 0.1em;
+  perspective: 4em;
+}
+
+/* Щілина між верхньою та нижньою половинами пластини */
+.flap::after {
+  position: absolute;
+  inset: calc(50% - 0.5px) 0 auto;
+  height: max(1px, 0.035em);
+  background: var(--color-flap-edge);
+  content: '';
+}
+
+.letter {
+  white-space: pre;
+  animation: fall 0.09s ease-out;
+}
+
+@keyframes fall {
+  from {
+    transform: rotateX(-80deg);
+    opacity: 0.4;
+  }
+}
