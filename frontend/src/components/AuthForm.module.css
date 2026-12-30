@@ -1,0 +1,14 @@
+.form {
+  display: grid;
+  gap: 20px;
+}
+
+.note {
+  color: var(--color-ink-soft);
+}
+
+.note a {
+  color: var(--color-ink);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
