@@ -8,8 +8,9 @@ import { logger } from './config/logger.js';
 import { errorHandler, notFound } from './middleware/errorHandler.js';
 import { router } from './routes/index.js';
 
-export function createApp() {
+export function createApp(db) {
   const app = express();
+  app.locals.db = db;
 
   app.set('trust proxy', env.TRUST_PROXY_HOPS);
   app.use(pinoHttp({ logger, autoLogging: { ignore: (req) => req.url === '/api/v1/health' } }));

@@ -7,17 +7,20 @@
     "node": ">=22.18"
   },
   "scripts": {
+    "predev": "prisma generate",
     "dev": "node --watch --env-file=.env src/server.js",
     "start": "node src/server.js",
     "test": "vitest run --coverage",
     "test:watch": "vitest",
     "lint": "eslint . && prettier --check .",
     "pretest": "prisma generate",
-    "pretest:watch": "prisma generate"
+    "pretest:watch": "prisma generate",
+    "build": "prisma generate"
   },
   "dependencies": {
     "@prisma/adapter-pg": "7.10.1",
     "@prisma/client": "7.10.1",
+    "argon2": "0.45.3",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
     "express": "^5.3.0",
