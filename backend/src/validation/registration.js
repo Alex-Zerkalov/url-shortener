@@ -4,13 +4,16 @@ import { AppError } from '../utils/AppError.js';
 const registration = z.object({
   username: z
     .string()
-    .trim()
-    .min(1, 'Username is required')
-    .refine((name) => !name.includes('\0') && name.isWellFormed(), 'Invalid username'),
+    .min(3, 'Use at least 3 characters')
+    .max(30, 'Use at most 30 characters')
+    .regex(/^[A-Za-z0-9_-]+$/, 'Use only A-Z, a-z, digits, underscores and hyphens'),
   password: z
     .string()
     .refine((value) => value.isWellFormed(), 'Invalid password encoding')
-    .refine((value) => [...value].length >= 8, 'Use at least 8 characters')
+    .refine((value) => {
+      const length = [...value].length;
+      return length >= 8 && length <= 128;
+    }, 'Use 8 to 128 characters')
     .regex(/\p{Nd}/u, 'Include a digit')
     .regex(/\p{Lu}/u, 'Include an uppercase letter')
     .regex(/\p{Ll}/u, 'Include a lowercase letter'),

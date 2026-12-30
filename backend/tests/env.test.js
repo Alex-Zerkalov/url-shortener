@@ -7,6 +7,22 @@ const valid = {
 };
 
 describe('environment', () => {
+  it.each([undefined, '', 'https://example.org'])(
+    'rejects invalid production DATABASE_URL (%s)',
+    (DATABASE_URL) => {
+      expect(() => parseEnv({ ...valid, NODE_ENV: 'production', DATABASE_URL })).toThrow(
+        /DATABASE_URL/,
+      );
+    },
+  );
+
+  it('accepts a PostgreSQL connection in production', () => {
+    const DATABASE_URL = 'postgresql://localhost/app';
+    expect(parseEnv({ ...valid, NODE_ENV: 'production', DATABASE_URL }).DATABASE_URL).toBe(
+      DATABASE_URL,
+    );
+  });
+
   it('applies defaults and strips the trailing slash', () => {
     const env = parseEnv(valid);
 

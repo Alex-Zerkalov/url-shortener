@@ -1,6 +1,7 @@
 import { verify } from 'argon2';
 import request from 'supertest';
-import { afterAll, beforeAll, expect, it } from 'vitest';
+import { afterAll, beforeAll, expect, it, vi } from 'vitest';
+import { register as registerHandler } from '../src/routes/register.js';
 import { createApp } from '../src/app.js';
 import { startTestDatabase } from './database.js';
 
@@ -26,6 +27,14 @@ afterAll(async () => {
 it.each([
   ['missing username', { password }],
   ['blank username', { username: '   ', password }],
+  ['two-character username', { username: 'ab', password }],
+  ['31-character username', { username: 'a'.repeat(31), password }],
+  ['oversized username', { username: 'a'.repeat(6000), password }],
+  ['invisible character', { username: 'ali\u200Bce', password }],
+  ['Cyrillic lookalike', { username: '\u0430lice', password }],
+  ['leading space', { username: ' alice', password }],
+  ['punctuation', { username: 'alice.1', password }],
+  ['129-character password', { username: 'Bob', password: 'Ab1' + 'x'.repeat(126) }],
   ['invalid username type', { username: 42, password }],
   ['null byte in username', { username: 'a\0b', password }],
   ['missing password', { username: 'Bob' }],
@@ -55,12 +64,19 @@ it.each([
   expect(res.body).toEqual({ error: { code: 'CONFLICT', message: 'Username is taken' } });
 });
 
+it.each([
+  ['A_1', password],
+  ['User-'.repeat(6), 'Ab1' + 'x'.repeat(125)],
+])('accepts valid length limits for %s', async (username, value) => {
+  await register({ username, password: value }).expect(201);
+});
+
 it('creates one account under concurrent requests', async () => {
   const results = await Promise.all(
-    ['Олена', 'ОЛЕНА'].map((username) => register({ username, password })),
+    ['Olena', 'OLENA'].map((username) => register({ username, password })),
   );
   expect(results.map((res) => res.status).sort()).toEqual([201, 409]);
-  expect(await db.user.count({ where: { username: 'олена' } })).toBe(1);
+  expect(await db.user.count({ where: { username: 'olena' } })).toBe(1);
 });
 
 it('stores only a salted Argon2id hash and returns the public fields without login', async () => {
@@ -77,6 +93,15 @@ it('stores only a salted Argon2id hash and returns the public fields without log
   await register({ username: 'UserTwo', password }).expect(201);
   const second = await db.user.findUniqueOrThrow({ where: { username: 'UserTwo' } });
   expect(second.passwordHash).not.toBe(stored.passwordHash);
+});
+
+it('logs the database error code without the message or credentials', async () => {
+  const error = Object.assign(new Error('private database details'), { code: 'P1001' });
+  const log = { error: vi.fn() };
+  const user = { create: vi.fn().mockRejectedValue(error) };
+  const req = { body: { username: 'Test', password }, app: { locals: { db: { user } } }, log };
+  await expect(registerHandler(req)).rejects.toMatchObject({ status: 500 });
+  expect(log.error.mock.calls).toEqual([[{ code: 'P1001' }, 'Failed to register user']]);
 });
 
 it('does not expose database errors', async () => {

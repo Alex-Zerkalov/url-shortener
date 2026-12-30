@@ -20,7 +20,7 @@ export async function register(req, res) {
       throw AppError.conflict('Username is taken');
     }
     // Повідомлення Prisma може містити параметри запиту, тому не передаємо його в лог.
-    req.log.error('Failed to register user');
+    req.log.error({ code: error?.code ?? 'UNKNOWN' }, 'Failed to register user');
     throw new AppError(500, 'INTERNAL_ERROR', 'Something went wrong on our side');
   }
 }
