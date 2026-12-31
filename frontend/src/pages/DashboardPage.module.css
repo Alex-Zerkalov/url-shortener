@@ -11,6 +11,6 @@
   font-size: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
 }
 
-.main {
+.list {
   padding-block: 24px 64px;
 }

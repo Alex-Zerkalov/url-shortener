@@ -1,0 +1,31 @@
+.status {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--color-danger);
+  font-weight: 700;
+}
+
+.status::before {
+  width: 10px;
+  height: 10px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  content: '';
+}
+
+.status[data-active] {
+  color: var(--color-active);
+}
+
+.status[data-active]::before {
+  background: currentColor;
+}
+
+.status[data-on-board] {
+  color: var(--color-danger-on-board);
+}
+
+.status[data-on-board][data-active] {
+  color: var(--color-active-on-board);
+}

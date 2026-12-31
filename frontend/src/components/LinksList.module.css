@@ -1,0 +1,98 @@
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.filter {
+  display: flex;
+  padding: 4px;
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+}
+
+.option {
+  position: relative;
+  min-height: 44px;
+  padding: 0 16px;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+}
+
+.option span {
+  position: relative;
+}
+
+.option .marker {
+  position: absolute;
+  inset: 0;
+  background: var(--color-sign);
+  border-radius: var(--radius-sm);
+}
+
+.total {
+  color: var(--color-ink-soft);
+}
+
+.board {
+  --focus-color: var(--color-sign);
+
+  overflow: hidden;
+  color: var(--color-on-board);
+  background: var(--color-board);
+  border-radius: var(--radius-lg);
+}
+
+.item {
+  overflow: hidden;
+}
+
+.item + .item,
+.skeleton + .skeleton {
+  border-top: 2px solid var(--color-flap);
+}
+
+.skeleton {
+  height: 128px;
+  background: linear-gradient(100deg, transparent 30%, var(--color-flap) 50%, transparent 70%) 0 0 /
+    300% 100%;
+  animation: shine 1.4s linear infinite;
+}
+
+.message {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  padding: 48px 24px;
+}
+
+.message h2 {
+  font-size: var(--text-2xl);
+}
+
+.message button {
+  margin-top: 12px;
+}
+
+.more {
+  width: 100%;
+  margin-top: 16px;
+}
+
+@media (min-width: 768px) {
+  .more {
+    width: auto;
+  }
+}
+
+@keyframes shine {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -50% 0;
+  }
+}

@@ -1,0 +1,143 @@
+.row {
+  display: grid;
+  gap: 16px;
+  padding: 20px 16px;
+}
+
+.links {
+  min-width: 0;
+}
+
+.short {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.short a {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  align-items: center;
+  min-width: 0;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+}
+
+.host {
+  overflow: hidden;
+  color: var(--color-on-board-soft);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.original {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 6px;
+  overflow: hidden;
+  text-decoration-color: transparent;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s;
+}
+
+.original:hover {
+  text-decoration-color: currentColor;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
+}
+
+.facts dt {
+  color: var(--color-on-board-soft);
+  font-size: var(--text-sm);
+  line-height: 1.3;
+}
+
+.facts dd {
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.stats,
+.delete {
+  display: inline-flex;
+  flex: 1;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+}
+
+.stats {
+  color: var(--color-ink);
+  background: var(--color-sign);
+}
+
+.stats:hover {
+  background: var(--color-sign-strong);
+}
+
+.delete {
+  background: var(--color-flap);
+}
+
+.delete:hover {
+  color: var(--color-ink);
+  background: var(--color-danger-on-board);
+}
+
+@media (min-width: 768px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 20px 24px;
+  }
+
+  .facts {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .actions {
+    align-self: start;
+  }
+}
+
+@media (min-width: 1200px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) 500px auto;
+    gap: 28px;
+    align-items: center;
+  }
+
+  .facts {
+    grid-row: auto;
+    grid-column: auto;
+    grid-template-columns: 1.1fr 1.2fr 0.8fr 0.9fr;
+  }
+
+  .actions {
+    align-self: center;
+  }
+}
