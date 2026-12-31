@@ -30,3 +30,16 @@ export const loginSchema = z.object({
   username: z.string().min(1, 'Enter a username'),
   password: z.string().min(1, 'Enter a password'),
 });
+
+export const createLinkSchema = z.object({
+  url: z
+    .string()
+    .trim()
+    .min(1, 'Paste a URL')
+    .max(2048, 'This URL is too long')
+    .refine(
+      (value) => value === '' || (/^https?:\/\//i.test(value) && URL.canParse(value)),
+      'Enter a full URL that starts with http:// or https://',
+    ),
+  expiresInDays: z.coerce.number(),
+});
