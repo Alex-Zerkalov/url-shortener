@@ -38,3 +38,14 @@ export function mockApi(routes) {
   vi.stubGlobal('fetch', handler);
   return handler;
 }
+
+export const makeLink = (code, overrides = {}) => ({
+  code,
+  shortUrl: `https://short.example/${code}`,
+  originalUrl: `https://example.com/${code}`,
+  createdAt: '2026-12-01T10:00:00.000Z',
+  expiresAt: '2027-12-01T10:00:00.000Z',
+  clicks: 1250,
+  isActive: true,
+  ...overrides,
+});
