@@ -1,0 +1,16 @@
+.sign {
+  background: var(--color-sign);
+}
+
+.create {
+  padding-block: 20px 32px;
+}
+
+.title {
+  margin-bottom: 20px;
+  font-size: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
+}
+
+.main {
+  padding-block: 24px 64px;
+}
